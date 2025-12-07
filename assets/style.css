@@ -1,6 +1,7 @@
 /* GLOBAL */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 95px;
 }
 
 * {
@@ -141,6 +142,8 @@ body {
 .section {
     padding: 60px 30px;
     text-align: center;
+    scroll-margin-top: 0px;
+}
 }
 
 .section h2 {
@@ -291,6 +294,44 @@ body {
     padding-top: 20px;
 }
 
+/* Form Ulasan */
+.footer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-form input,
+.footer-form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font-size: 14px;
+}
+
+.footer-form input::placeholder,
+.footer-form textarea::placeholder {
+    color: #888;
+}
+
+.footer-form button {
+    padding: 10px;
+    background: #22aa22;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.footer-form button:hover {
+    background: #1e8d1e;
+}
+
 /* ========== RESPONSIVE FOOTER ========== */
 @media (max-width: 900px) {
     .footer-container {
@@ -302,10 +343,10 @@ body {
 @media (max-width: 600px) {
     .footer-container {
         grid-template-columns: 1fr;
-        text-align: center;
+        text-align: left;
     }
 
     .footer-left p {
-        text-align: center;
+        text-align: left;
     }
 }

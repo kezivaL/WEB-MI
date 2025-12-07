@@ -1,4 +1,8 @@
-/* RESET */
+/* GLOBAL */
+html {
+    scroll-behavior: smooth;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,27 +10,28 @@
     font-family: Arial, sans-serif;
 }
 
-html {
-    scroll-padding-top: 90px; 
-}
-
-
 body {
-    background: rgb(255, 255, 255);
+    background: #fff;
     color: #333;
+    overflow-x: hidden;
+    margin-top: 95px; /* offset navbar */
 }
 
-/* NAVBAR */
+/* ===================== NAVBAR ===================== */
+
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 5px 30px;
-    background: rgb(255, 255, 255);
+    padding: 12px 35px;
+    background: rgba(0, 0, 0, 0.55);
     position: fixed;
     top: 0;
     width: 100%;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    height: 95px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
     z-index: 1000;
 }
 
@@ -36,44 +41,85 @@ body {
 
 .menu {
     display: flex;
-    gap: 20px;
+    gap: 25px;
     list-style: none;
 }
 
 .menu li a {
     text-decoration: none;
-    color: black;
+    color: #e0e0e0;
     font-weight: bold;
+    transition: 0.25s;
+}
+
+.menu li a:hover {
+    color: #22aa22;
+    letter-spacing: 0.3px;
 }
 
 .menu-toggle {
     display: none;
     cursor: pointer;
-    font-size: 28px;
+    font-size: 32px;
+    color: white;
 }
 
-/* HERO */
+/* ===================== MOBILE NAV ===================== */
+
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+        position: absolute;
+        top: 95px;
+        right: 0;
+        width: 160px;
+        background: rgba(0, 0, 0, 0.65);
+        flex-direction: column;
+        padding: 18px 0;
+        backdrop-filter: blur(6px);
+    }
+
+    .menu.show {
+        display: flex;
+    }
+
+    .menu li {
+        padding: 10px 0;
+        text-align: center;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+/* ===================== HERO ===================== */
+
 .hero {
     position: relative;
     height: 80vh;
-    margin-top: 70px;
-    text-align: center;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-.hero-overlay {
+.hero::before {
+    content: "";
     position: absolute;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.45);
+    inset: 0;
+    background: rgba(0,0,0,0.50); /* FIX GELAPIN FOTO */
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
+    text-align: center;
     color: white;
+    padding: 0 15px;
 }
 
 .hero button {
@@ -86,66 +132,59 @@ body {
     font-weight: bold;
 }
 
-/* SECTIONS */
+@media (max-width: 768px) {
+    .hero { height: 65vh; }
+}
+
+/* ===================== SECTIONS ===================== */
+
 .section {
     padding: 60px 30px;
     text-align: center;
 }
 
-/* CAROUSEL */
-.carousel {
-    display: flex;
-    overflow-x: hidden;
-    gap: 15px;
-    padding: 20px;
-    scroll-snap-type: x mandatory;
-    white-space: nowrap;
+.section h2 {
+    color: rgb(0, 98, 24);
+    font-weight: 900;
+    font-size: 30px;
 }
+
+/* ===================== CAROUSEL ===================== */
+
 .carousel {
     display: flex;
     overflow-x: auto;
     gap: 15px;
+    padding: 15px;
     scroll-snap-type: x mandatory;
-    padding: 10px;
     scroll-behavior: smooth;
-    scrollbar-width: none;        /* Firefox */
+    white-space: nowrap;
+    scrollbar-width: none;
 }
 
 .carousel::-webkit-scrollbar {
-    display: none;               /* Chrome */
+    display: none;
 }
 
 .carousel img {
     width: 260px;
     height: 170px;
-    object-fit: cover;
     border-radius: 12px;
+    object-fit: cover;
     scroll-snap-align: start;
     flex-shrink: 0;
 }
 
-
-/* NEWS SLIDER */
-.news-carousel {
-    display: flex;
-    overflow-x: auto;
-    gap: 20px;
-    padding: 20px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: #aaa transparent;
+@media (max-width: 600px) {
+    .carousel img {
+        width: 85%;
+        height: 160px;
+        margin: auto;
+    }
 }
 
-.news-carousel::-webkit-scrollbar {
-    height: 8px;
-}
+/* ===================== NEWS SLIDER ===================== */
 
-.news-carousel::-webkit-scrollbar-thumb {
-    background: #aaa;
-    border-radius: 10px;
-}
-
-/* NEWS SLIDER */
 .news-carousel {
     display: flex;
     overflow-x: auto;
@@ -168,25 +207,19 @@ body {
     min-width: 320px;
     background: #fff;
     border-radius: 14px;
-    padding: 0;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    scroll-snap-align: start;
-    text-decoration: none;
-    color: black;
-
-    display: flex;
-    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     overflow: hidden;
+    scroll-snap-align: start;
+    color: black;
+    text-decoration: none;
 }
 
-/* gambar */
 .news-img {
-    width: 100%;
     height: 150px;
+    width: 100%;
     object-fit: cover;
 }
 
-/* judul */
 .news-title {
     font-size: 20px;
     font-weight: 800;
@@ -194,69 +227,85 @@ body {
     margin: 15px 20px 5px;
 }
 
-/* isi/caption */
 .news-caption {
     font-size: 14px;
     color: #333;
     margin: 0 20px 20px;
 }
 
+/* ===================== FOOTER ===================== */
 
-.carousel img {
-    width: 250px;
-    height: 160px;
-    border-radius: 10px;
-    object-fit: cover;
-    scroll-snap-align: start;
+.footer {
+    background: #0c0c0c;
+    color: #dcdcdc;
+    padding: 60px 0 30px;
+    margin-top: 80px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .menu { display: none; }
-    .menu.show { display: flex; flex-direction: column; }
-    .menu-toggle { display: block; }
-
-    .hero { height: 70vh; }
+.footer-container {
+    width: 85%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 50px;
 }
 
-.section h2 {
-    color:rgb(0, 0, 0); 
-    font-weight: 900;
-    font-size: 30px;
+.footer-logo {
+    width: 120px;
+    margin-bottom: 15px;
 }
 
-footer {
-    background:rgb(3, 106, 17);
-    padding: 20px;
-    color:rgb(255, 255, 255);
+.footer-left p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #bfbfbf;
+    margin-bottom: 15px;
+}
+
+.footer-links h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+    color: #fff;
+}
+
+.footer-links a {
+    display: block;
+    font-size: 14px;
+    color: #bbbbbb;
+    margin-bottom: 10px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.footer-links a:hover {
+    color: #22aa22;
+    padding-left: 4px;
+}
+
+.footer-bottom {
     text-align: center;
-    font-weight: bold;
+    margin-top: 40px;
+    font-size: 13px;
+    color: #777;
+    border-top: 1px solid #333;
+    padding-top: 20px;
 }
 
-@media (max-width: 768px) {
-
-    .menu {
-        display: none;
-        position: absolute;
-        top: 70px; 
-        right: 0;
-        background: white;
-        width: 100px;
-        flex-direction: column;
-        padding: 15px 0;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+/* ========== RESPONSIVE FOOTER ========== */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
     }
+}
 
-    .menu.show {
-        display: flex;
-    }
-
-    .menu li {
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
         text-align: center;
-        padding: 0px 0;
     }
 
-    .menu-toggle {
-        display: block;
+    .footer-left p {
+        text-align: center;
     }
 }

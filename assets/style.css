@@ -85,7 +85,7 @@ body {
     }
 
     .menu li {
-        padding: 10px 0;
+        padding: 5px 0;
         text-align: center;
     }
 
@@ -293,7 +293,7 @@ body {
 .footer-form button {
     width: 100%;
     padding: 12px;
-    background: #27c021;
+    background: rgb(0, 136, 34);
     border: none;
     color: white;
     border-radius: 6px;

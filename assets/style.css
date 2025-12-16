@@ -95,6 +95,75 @@ body {
 }
 
 /* ===================== HERO ===================== */
+.profil-section {
+    padding: 80px 60px;
+    background-color: #364836; /* hijau */
+}
+
+.profil-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.profil-text {
+    flex: 1;
+    color: #ffffff;
+}
+
+.profil-text h2 {
+    font-size: 42px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.profil-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.profil-image {
+    flex: 1;
+}
+
+.profil-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .profil-section {
+        padding: 50px 20px;
+    }
+
+    .profil-content {
+        flex-direction: column; /* teks di atas, gambar di bawah */
+        gap: 30px;
+    }
+
+    .profil-text {
+        text-align: left;
+    }
+
+    .profil-text h2 {
+        font-size: 28px;
+    }
+
+    .profil-text p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .profil-image img {
+        border-radius: 6px;
+    }
+}
 
 .hero {
     position: relative;
@@ -146,7 +215,7 @@ body {
 }
 
 .section h2 {
-    color: rgb(0, 98, 24);
+    color: #364836;
     font-weight: 900;
     font-size: 30px;
 }
@@ -225,7 +294,7 @@ body {
 .news-title {
     font-size: 20px;
     font-weight: 800;
-    color: rgb(0, 136, 34);
+    color: #364836;
     margin: 15px 20px 5px;
 }
 
@@ -238,7 +307,7 @@ body {
 /* ===================== FOOTER ===================== */
 
 .footer {
-    background: #111;
+    background: #364836;
     color: white;
     padding: 60px 40px 20px;
 }
@@ -326,5 +395,65 @@ body {
 
     .footer-left p {
         text-align: left;
+    }
+}
+
+/* ====== EKSKUL HOVER ====== */
+
+#eksCarousel {
+    display: flex;
+    gap: 15px;
+}
+
+.ekskul-item {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.ekskul-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Overlay */
+.ekskul-overlay {
+    position: absolute;
+    inset: 0;
+    background: #364836; /* hijau sekolah */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ekskul-overlay span {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Hover Effect */
+.ekskul-item:hover img {
+    transform: scale(1.1);
+}
+
+.ekskul-item:hover .ekskul-overlay {
+    opacity: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .ekskul-item {
+        width: 85%;
+        height: 160px;
+        margin: auto;
     }
 }

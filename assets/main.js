@@ -13,16 +13,16 @@ menuToggle.onclick = () => {
 
 // Image data
 const ekskuls = [
-    "assets/img/silat.jpg",
-    "assets/img/pramuka.jpg",
-    "assets/img/renang.jpg",
-    "assets/img/pelantikandokter.jpg",
-    "assets/img/futsal.jpg",
-    "assets/img/marawis.jpg",
+    { img: "assets/img/silat.jpg", name: "Silat" },
+    { img: "assets/img/pramuka.jpg", name: "Pramuka" },
+    { img: "assets/img/renang.jpg", name: "Renang" },
+    { img: "assets/img/pelantikandokter.jpg", name: "Dokter Kecil" },
+    { img: "assets/img/futsal.jpg", name: "Futsal" },
+    { img: "assets/img/marawis.jpg", name: "Marawis" }
 ];
 
+
 const galeriItems = [
-    "assets/img/plang.jpg",
     "assets/img/guru.jpg",
     "assets/img/pelantikandokter.jpg",
     "assets/img/juarasilat.jpg",
@@ -38,15 +38,36 @@ const galeriItems = [
 // Load carousel images
 function loadCarousel(id, items) {
     const box = document.getElementById(id);
+
+    items.forEach(item => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "ekskul-item";
+
+        wrapper.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            <div class="ekskul-overlay">
+                <span>${item.name}</span>
+            </div>
+        `;
+
+        box.appendChild(wrapper);
+    });
+}
+function loadGaleri(id, items) {
+    const box = document.getElementById(id);
+
     items.forEach(src => {
-        let img = document.createElement("img");
+        const img = document.createElement("img");
         img.src = src;
+        img.alt = "Galeri MI Al Hikmah";
         box.appendChild(img);
     });
 }
 
+
 loadCarousel("eksCarousel", ekskuls);
-loadCarousel("galeriCarousel", galeriItems);
+loadGaleri("galeriCarousel", galeriItems);
+
 
 
 // AUTO SCROLL CAROUSEL

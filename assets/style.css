@@ -143,7 +143,7 @@ body {
     }
 
     .profil-content {
-        flex-direction: column; /* teks di atas, gambar di bawah */
+        flex-direction: column; 
         gap: 30px;
     }
 
@@ -203,7 +203,7 @@ body {
 }
 
 @media (max-width: 768px) {
-    .hero { height: 65vh; }
+    .hero { height: 100vh; }
 }
 
 /* ===================== SECTIONS ===================== */

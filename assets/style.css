@@ -12,7 +12,7 @@ html {
 }
 
 body {
-    background: #fff;
+    background: #ffffff;
     color: #333;
     overflow-x: hidden;
     margin-top: 0px; /* offset navbar */
@@ -139,7 +139,7 @@ body {
 @media (max-width: 768px) {
 
     .profil-section {
-        padding: 50px 20px;
+        padding: 60px 20px;
     }
 
     .profil-content {
@@ -167,7 +167,7 @@ body {
 
 .hero {
     position: relative;
-    height: 80vh;
+    height: 100vh;
     width: 100%;
     display: flex;
     align-items: center;
@@ -181,7 +181,7 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.50); /* FIX GELAPIN FOTO */
+    background: rgba(0,0,0,0.50);
 }
 
 .hero-content {
@@ -425,7 +425,7 @@ body {
 .ekskul-overlay {
     position: absolute;
     inset: 0;
-    background: #364836; /* hijau sekolah */
+    background-color: rgba(47, 62, 47, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;

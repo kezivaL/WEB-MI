@@ -32,7 +32,7 @@ const galeriItems = [
     "assets/img/studytour.jpg",
     "assets/img/poster.jpg",
     "assets/img/jumatpagi.jpg",
-    "assets/img/Kegiatanjumat.jpg",
+    "assets/img/KegiatanJumat.jpg",
 ];
 
 // Load carousel images
@@ -129,11 +129,3 @@ news.forEach(item => {
     newsContainer.appendChild(box);
 });
 
-
-
-news.forEach(n => {
-    let div = document.createElement("div");
-    div.className = "news-item";
-    div.innerText = n;
-    newsBox.appendChild(div);
-});

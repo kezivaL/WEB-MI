@@ -92,40 +92,45 @@ const news = [
         img: "assets/img/pembukaankmp.jpg",
         title: "Pembukaan KOMPAC 2025",
         caption: "Klik untuk menonton pembukaan KOMPAC 2025.",
-        link: "https://www.youtube.com/live/g1eJnG4KbZI?si=ZKNGOJny-ZONI3hd"
+        link: "https://www.youtube.com/live/g1eJnG4KbZI?si=ZKNGOJny-ZONI3hd",
+        url: "berita/kompac-2025-pembukaan/"
     },
     {
         img: "assets/img/hasilkmp.jpg",
         title: "Hasil babak penyisihan KOMPAC 2025",
-        caption: "Klik ntuk melihat daftar nama peserta yang lolos ke Babak Final KOMPAC 2025",
-        link: "https://bit.ly/hasilpenyisihankompac2025"
+        caption: "Klik untuk melihat daftar nama peserta yang lolos ke Babak Final KOMPAC 2025",
+        link: "https://bit.ly/hasilpenyisihankompac2025",
+        url: "berita/kompac-2025-penyisihan/"
     },
     {
         img: "assets/img/juarakmp.jpg",
         title: "MI AL HIKMAH JUARA HARAPAN 1 KOMPAC 2025",
         caption: "SELAMAT UNTUK MI AL HIKMAH JUARA HARAPAN 1 DALAM KATEGORI BHS INGGRIS TINGKAT MI, MENGALAHKAN 8000 PESERTA SENASIONAL.",
-        link: ""
+        link: "",
+        url: "berita/kompac-2025-juara-harapan-1/"
     },
     {
         img: "assets/img/reportase.jpg",
         title: "Juara lomba Reportase Jambore",
         caption: "Selamat Juara 1 dan 2 Lomba reportase Jambore KKMI Jaksel.",
-        link: ""
+        link: "",
+        url: "berita/reportase-jambore/"
     }
 ];
 
 const newsContainer = document.getElementById('news-container');
 
-news.forEach(item => {
-    let box = document.createElement('a'); // pakai <a> agar seluruh box bisa diklik
-    box.classList.add('news-item');
-    box.href = item.link;
-    box.target = "_blank"; // buka tab baru
-    box.innerHTML = `
-        <img class="news-img" src="${item.img}" alt="berita">
-        <div class="news-title">${item.title}</div>
-        <div class="news-caption">${item.caption}</div>
-    `;
-    newsContainer.appendChild(box);
-});
-
+if (newsContainer) {
+    news.forEach(item => {
+        // Seluruh kartu berita mengarah ke halaman beritanya sendiri
+        let box = document.createElement('a');
+        box.classList.add('news-item');
+        box.href = item.url;
+        box.innerHTML = `
+            <img class="news-img" src="${item.img}" alt="${item.title}">
+            <div class="news-title">${item.title}</div>
+            <div class="news-caption">${item.caption}</div>
+        `;
+        newsContainer.appendChild(box);
+    });
+}

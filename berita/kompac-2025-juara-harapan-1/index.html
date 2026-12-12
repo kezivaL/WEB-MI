@@ -86,6 +86,24 @@
             .artikel h1 { font-size: 1.45rem; }
         }
     </style>
+    <!--
+      Tanggal terbit belum diketahui, jadi halaman ini belum menampilkan tanggal
+      dan belum mengirim tanggal ke Google. Kalau tanggalnya sudah ada:
+
+      1. Ganti baris ini
+             <p class="artikel-sumber">Berita MI Al-Hikmah Jati Padang</p>
+         menjadi
+             <p class="artikel-sumber"><time datetime="YYYY-MM-DD">8 Oktober 2025</time> &middot; Berita MI Al-Hikmah Jati Padang</p>
+
+      2. Tempel blok JSON-LD NewsArticle di dalam <head>, contohnya ada di
+         berita/kompac-2025-pembukaan/index.html, lalu ganti headline, image,
+         datePublished, dateModified dan @id.
+
+      3. Isi juga kolom date untuk berita ini di assets/main.js.
+
+      Jangan isi tanggal karangan: tanggal yang salah di structured data
+      bisa merugikan situs di Google.
+    -->
 </head>
 
 <body>

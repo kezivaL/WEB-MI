@@ -86,37 +86,58 @@ function autoScroll(id) {
 autoScroll("eksCarousel");
 autoScroll("galeriCarousel");
 
-// NEWS
+// ============================================================
+// DATA BERITA
+// `date` diisi format YYYY-MM-DD, contoh: "2025-10-08".
+// Kosongkan ("") kalau tanggal terbitnya belum diketahui. Kalau kosong,
+// kartu di beranda tidak menampilkan tanggal, dan halaman beritanya juga
+// tidak mengirim tanggal ke Google.
+// Kalau mengubah tanggal di sini, samakan juga baris
+// <time datetime="..."> di berita/<slug>/index.html.
+// ============================================================
 const news = [
     {
         img: "assets/img/pembukaankmp.jpg",
         title: "Pembukaan KOMPAC 2025",
         caption: "Klik untuk menonton pembukaan KOMPAC 2025.",
         link: "https://www.youtube.com/live/g1eJnG4KbZI?si=ZKNGOJny-ZONI3hd",
-        url: "berita/kompac-2025-pembukaan/"
+        url: "berita/kompac-2025-pembukaan/",
+        date: "2025-10-08"
     },
     {
         img: "assets/img/hasilkmp.jpg",
         title: "Hasil babak penyisihan KOMPAC 2025",
         caption: "Klik untuk melihat daftar nama peserta yang lolos ke Babak Final KOMPAC 2025",
         link: "https://bit.ly/hasilpenyisihankompac2025",
-        url: "berita/kompac-2025-penyisihan/"
+        url: "berita/kompac-2025-penyisihan/",
+        date: ""
     },
     {
         img: "assets/img/juarakmp.jpg",
         title: "MI AL HIKMAH JUARA HARAPAN 1 KOMPAC 2025",
         caption: "SELAMAT UNTUK MI AL HIKMAH JUARA HARAPAN 1 DALAM KATEGORI BHS INGGRIS TINGKAT MI, MENGALAHKAN 8000 PESERTA SENASIONAL.",
         link: "",
-        url: "berita/kompac-2025-juara-harapan-1/"
+        url: "berita/kompac-2025-juara-harapan-1/",
+        date: ""
     },
     {
         img: "assets/img/reportase.jpg",
         title: "Juara lomba Reportase Jambore",
         caption: "Selamat Juara 1 dan 2 Lomba reportase Jambore KKMI Jaksel.",
         link: "",
-        url: "berita/reportase-jambore/"
+        url: "berita/reportase-jambore/",
+        date: ""
     }
 ];
+
+// Ubah "2025-10-08" menjadi "8 Oktober 2025"
+function formatTanggal(iso) {
+    const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni",
+                   "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const bagian = iso.split("-").map(Number);
+    if (bagian.length !== 3 || bagian.some(isNaN)) return "";
+    return bagian[2] + " " + bulan[bagian[1] - 1] + " " + bagian[0];
+}
 
 const newsContainer = document.getElementById('news-container');
 
@@ -126,9 +147,13 @@ if (newsContainer) {
         let box = document.createElement('a');
         box.classList.add('news-item');
         box.href = item.url;
+
+        const tanggal = item.date ? formatTanggal(item.date) : "";
+
         box.innerHTML = `
             <img class="news-img" src="${item.img}" alt="${item.title}">
             <div class="news-title">${item.title}</div>
+            ${tanggal ? `<div class="news-date">${tanggal}</div>` : ""}
             <div class="news-caption">${item.caption}</div>
         `;
         newsContainer.appendChild(box);

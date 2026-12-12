@@ -31,5 +31,13 @@ then open http://localhost:8000
 ## Updating content
 
 - Photos: add the file to `assets/img/`, then list it in the `ekskuls` or `galeriItems` array in `assets/main.js`
-- News: edit the `news` array in `assets/main.js` (title, caption, image, link)
+- News: edit the `news` array in `assets/main.js` (title, caption, image, link, date) and the matching page under `berita/<slug>/`
 - Everything else is plain markup in `index.html`
+
+### Dates on news items
+
+Each item in the `news` array has a `date` field in `YYYY-MM-DD` form, for example `"2025-10-08"`. That one value drives three things: the date shown on the homepage card, the date shown on the news page, and the `datePublished` in the page's NewsArticle structured data that Google reads.
+
+Leave it as an empty string `""` when the date is not known. An empty value means no date is displayed and no date is sent to Google, which is better than a wrong date.
+
+A date change touches two places, because the site is plain HTML with no build step: the `date` value in `assets/main.js`, and the `<time datetime="...">` line plus the `datePublished` / `dateModified` values in `berita/<slug>/index.html`. The three news pages that do not have a date yet carry a comment in their `<head>` explaining exactly which lines to add; copy the block from `berita/kompac-2025-pembukaan/index.html`.

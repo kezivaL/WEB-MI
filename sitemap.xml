@@ -3,7 +3,31 @@
   <url>
     <loc>https://mialhikmahjatipadang.my.id/</loc>
     <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mialhikmahjatipadang.my.id/berita/kompac-2025-pembukaan/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mialhikmahjatipadang.my.id/berita/kompac-2025-penyisihan/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mialhikmahjatipadang.my.id/berita/kompac-2025-juara-harapan-1/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mialhikmahjatipadang.my.id/berita/reportase-jambore/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

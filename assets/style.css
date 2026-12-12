@@ -493,3 +493,12 @@ body {
     color: #6b7280;
     margin: 0 20px 8px;
 }
+
+.footer-bottom a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-bottom a:hover {
+    color: #a8d5b5;
+}
